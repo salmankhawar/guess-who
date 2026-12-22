@@ -18,7 +18,8 @@ body {
 
 .header {
     display: grid;
-    grid-template-columns: 160px 160px;
+    grid-template-columns: 160px 160px auto;
+    column-gap: 20px;
     justify-content: center;
     align-items: center;
 }
@@ -74,4 +75,39 @@ padding: 6px;
 
 .eliminated {
     opacity: 20%;
+}
+.new-game {
+    background: #c2571a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.new-game:hover {
+    background: #a34611;
+}
+
+.card.eliminated {
+    transform: scale(0.95);
+}
+
+@media (max-width: 940px) {
+    .wrap {
+        width: auto;
+        padding: 0 16px;
+    }
+    .cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .header {
+        grid-template-columns: 120px 120px;
+    }
+    .new-game {
+        grid-column: 1 / -1;
+        margin-top: 12px;
+    }
 }

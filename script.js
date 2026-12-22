@@ -106,3 +106,14 @@ function populateCards() {
 }
 populateCards()
 
+// Click a card to fade it out (or bring it back)
+document.querySelector('.cards').addEventListener('click', (e) => {
+    let card = e.target.closest('.card')
+    if (card) toggleEliminated(card)
+})
+
+// Start a new round without refreshing
+document.querySelector('.new-game').addEventListener('click', () => {
+    document.querySelectorAll('.cards .card.eliminated').forEach((c) => c.classList.remove('eliminated'))
+    selectRandomCard()
+})
